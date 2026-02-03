@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #8a1a3a;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            margin: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        
+        .no-btn {
+            background-color: #4a4a4a;
+            color: white;
+            position: relative;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .yes-btn:hover {
+            background-color: #ff3355;
+        }
+        
+        .no-btn:hover {
+            background-color: #333;
+        }
+        
+        .message {
+            display: none;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #ffd6e0, #ffe6ee);
+            border-radius: 15px;
+            border-left: 6px solid #ff4d6d;
+            animation: fadeIn 1s ease;
+        }
+        
+        .message h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ff4d6d;
+        }
+        
+        .message p {
+            font-size: 1.3rem;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+        
+        .heart-icon {
+            color: #ff4d6d;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            margin: 0 5px;
+        }
+        
+        .balloon {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff4d6d;
+            filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+            z-index: 1;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .balloon:hover {
+            transform: scale(1.2);
+        }
+        
+        .balloon-string {
+            position: absolute;
+            background-color: #666;
+            width: 2px;
+            height: 60px;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, -20px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-15px, 10px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(10px, -15px) rotate(3deg);
+            }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1.3rem;
+            }
+            
+            .buttons {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <i class="fas fa-heart heart-icon"></i>
+            Will You Be My Valentine?
+            <i class="fas fa-heart heart-icon"></i>
+        </h1>
+        
+        <div class="buttons">
+            <button class="btn yes-btn" id="yesBtn">YES</button>
+            <button class="btn no-btn" id="noBtn">NO</button>
+        </div>
+        
+        <div class="message" id="message">
+            <h2><i class="fas fa-heart heart-icon"></i> I Knew You'd Say Yes! <i class="fas fa-heart heart-icon"></i></h2>
+            <p>You've made me the happiest person today!</p>
+            <p>Mmmmmuuuuuuuuaahhh <strong>ILOVEYOUSOOMUCH</strong></p>
+            <p><i class="fas fa-heart heart-icon"></i> Can't wait to see you! <i class="fas fa-heart heart-icon"></i></p>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating heart balloons
+        function createBalloons() {
+            const colors = ['#ff4d6d', '#ff8fab', '#ffafcc', '#ffccd5', '#ffb3c1'];
+            const balloonContainer = document.body;
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.innerHTML = '<i class="fas fa-heart"></i><div class="balloon-string"></div>';
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = 20 + Math.random() * 30;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const duration = 15 + Math.random() * 20;
+                
+                balloon.style.left = `${left}%`;
+                balloon.style.top = `${top}%`;
+                balloon.style.fontSize = `${size}px`;
+                balloon.style.color = color;
+                balloon.style.animation = `float ${duration}s infinite ease-in-out`;
+                
+                balloonContainer.appendChild(balloon);
+                
+                // Make balloon move away when clicked
+                balloon.addEventListener('click', function() {
+                    this.style.transition = 'transform 0.5s, opacity 0.5s';
+                    this.style.transform = `translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px) scale(0.5)`;
+                    this.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        this.remove();
+                        // Create a new balloon to replace the clicked one
+                        setTimeout(createBalloons, 100);
+                    }, 500);
+                });
+            }
+        }
+        
+        // Move the NO button away when trying to click it
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const message = document.getElementById('message');
+        
+        noBtn.addEventListener('mouseover', function() {
+            const containerWidth = document.querySelector('.container').offsetWidth;
+            const containerHeight = document.querySelector('.container').offsetHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            // Calculate random position within container bounds
+            const maxX = containerWidth - btnWidth - 20;
+            const maxY = containerHeight - btnHeight - 20;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        });
+        
+        // Show message when YES is clicked
+        yesBtn.addEventListener('click', function() {
+            message.style.display = 'block';
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            
+            // Create a celebration effect
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.position = 'absolute';
+                    heart.style.color = '#ff4d6d';
+                    heart.style.fontSize = '25px';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.top = `${Math.random() * 100}%`;
+                    heart.style.opacity = '0.8';
+                    heart.style.animation = `heartbeat 1s ${i * 0.1}s, fadeIn 0.5s`;
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        });
+        
+        // Initialize balloons when page loads
+        window.addEventListener('load', createBalloons);
+        
+        // Add some initial animation to the container
+        document.querySelector('.container').style.animation = 'fadeIn 1.5s ease';
+    </script>
+</body>
+</html>
